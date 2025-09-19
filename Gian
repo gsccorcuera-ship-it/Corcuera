@@ -1,0 +1,60 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        string firstName;
+        string middleName;
+        string surname;
+        string birthdateString;
+        int age;
+        string sex;
+        string job;
+        string address;
+        string contact;
+
+        Console.WriteLine("Enter First Name: ");
+        firstName = Console.ReadLine();
+
+        Console.WriteLine("Enter Middle Name: ");
+        middleName = Console.ReadLine();
+
+        Console.WriteLine("Enter Surname: ");
+        surname = Console.ReadLine();
+
+        Console.WriteLine("Enter Birthdate (yyyy-mm-dd): ");
+        birthdateString = Console.ReadLine();
+        DateTime birthdate = DateTime.Parse(birthdateString);
+        age = DateTime.Now.Year - birthdate.Year;
+        if (DateTime.Now.Month < birthdate.Month ||
+           (DateTime.Now.Month == birthdate.Month && DateTime.Now.Day < birthdate.Day))
+        {
+            age = age - 1;
+        }
+
+        Console.WriteLine("Enter Sex: ");
+        sex = Console.ReadLine();
+
+        Console.WriteLine("Enter Job: ");
+        job = Console.ReadLine();
+
+        Console.WriteLine("Enter Address: ");
+        address = Console.ReadLine();
+
+        Console.WriteLine("Enter Contact Number: ");
+        contact = Console.ReadLine();
+
+        Console.WriteLine("");
+        Console.WriteLine("===== PERSONAL INFORMATION =====");
+        Console.WriteLine("First Name: " + firstName);
+        Console.WriteLine("Middle Name: " + middleName);
+        Console.WriteLine("Surname: " + surname);
+        Console.WriteLine("Age: " + age);
+        Console.WriteLine("Sex: " + sex);
+        Console.WriteLine("Job: " + job);
+        Console.WriteLine("Address: " + address);
+        Console.WriteLine("Contact Number: " + contact);
+        Console.WriteLine("================================");
+    }
+}
